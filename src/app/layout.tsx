@@ -15,39 +15,18 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Shreyaan Banerjee — Software Engineer",
+  title: "Shreyaan Banerjee",
   description:
-    "Software Engineer specializing in Backend Systems, Applied AI & Performance. B.Tech CSE (Honors in Applied AI) at IIIT Pune. Tarana Wireless SDET Intern, Noventiq AWS Cloud Intern. Smart India Hackathon Winner.",
-  keywords: [
-    "Shreyaan Banerjee",
-    "Software Engineer",
-    "Backend Engineer",
-    "Distributed Systems",
-    "Applied AI",
-    "Quant Developer",
-    "IIIT Pune",
-    "Tarana Wireless",
-    "Spring Boot",
-    "FastAPI",
-    "Java 21",
-    "Python",
-    "C++",
-  ],
+    "Final-year CS student at IIIT Pune building backend systems, distributed tooling, and practical AI applications.",
   authors: [{ name: "Shreyaan Banerjee" }],
-  creator: "Shreyaan Banerjee",
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://shreyaanbanerjee.dev",
-    title: "Shreyaan Banerjee — Software Engineer",
+    url: "https://main.dlt363ihk8ujd.amplifyapp.com",
+    title: "Shreyaan Banerjee",
     description:
-      "Backend Systems, Applied AI & Performance. B.Tech CSE at IIIT Pune. Smart India Hackathon Winner.",
-    siteName: "Shreyaan Banerjee Portfolio",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Shreyaan Banerjee — Software Engineer",
-    description: "Backend Systems, Applied AI & Performance Portfolio.",
+      "Backend systems, distributed tooling, and applied AI. B.Tech CSE at IIIT Pune.",
+    siteName: "Shreyaan Banerjee",
   },
 };
 
@@ -57,9 +36,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" suppressHydrationWarning>
       <body
-        className={`${inter.variable} ${jetbrainsMono.variable} antialiased min-h-screen bg-[var(--canvas-bg)] text-[var(--canvas-text)] transition-colors duration-150`}
+        className={`${inter.variable} ${jetbrainsMono.variable} antialiased min-h-screen bg-[var(--bg)] text-[var(--fg)]`}
       >
         {children}
       </body>

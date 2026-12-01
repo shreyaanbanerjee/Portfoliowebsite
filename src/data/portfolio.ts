@@ -12,9 +12,7 @@ export interface Project {
   id: string;
   title: string;
   subtitle: string;
-  summary: string;
-  tracks: ("Backend & Systems" | "Applied AI" | "Analytics & Systems")[];
-  highlights: string[];
+  description: string;
   stack: string[];
   links: {
     github: string;
@@ -28,28 +26,17 @@ export interface Experience {
   role: string;
   location: string;
   period: string;
-  current?: boolean;
   bullets: string[];
   stack: string[];
-}
-
-export interface TechnicalArticle {
-  title: string;
-  tag: string;
-  description: string;
-  summaryModal: string;
-  link?: string;
 }
 
 export interface PortfolioData {
   personal: {
     name: string;
-    status: string;
-    headline: string;
-    bio: string;
-    location: string;
+    intro: string;
+    lookingFor: string;
+    city: string;
     email: string;
-    targetRoles: string;
     resumePath: string;
     social: {
       github: string;
@@ -59,45 +46,32 @@ export interface PortfolioData {
       email: string;
     };
   };
-  metrics: {
-    value: string;
-    label: string;
-    subtext: string;
-    icon: "zap" | "code2" | "trophy" | "trendingUp";
-  }[];
   experience: Experience[];
   projects: Project[];
   skills: {
     category: string;
-    skills: string[];
+    items: string;
   }[];
-  education: {
-    institution: string;
-    degree: string;
-    honors: string;
-    period: string;
-    cgpa: string;
-    honorsCgpa: string;
-    coursework: string[];
-    academicMilestones: string[];
+  background: {
+    education: {
+      institution: string;
+      detail: string;
+      period: string;
+      coursework: string;
+    };
+    achievements: string[];
   };
-  achievements: {
-    title: string;
-    detail: string;
-    highlight?: boolean;
-  }[];
-  technicalArticles: TechnicalArticle[];
 }
 
 export const portfolioData: PortfolioData = {
   personal: {
     name: "Shreyaan Banerjee",
-    status: "Open to 2027 New Grad Software Engineering Roles",
-    headline: "Software Engineer — Backend Systems & Applied AI",
-    bio: "B.Tech CSE (Honors in Applied AI) at IIIT Pune (8.72 CGPA, Class of 2027). Building distributed wireless test automation at Tarana Wireless; previously AWS Cloud Infrastructure Intern at Noventiq.",
-    location: "Pune / Mumbai / Bengaluru, India",
+    intro:
+      "Final-year CS student at IIIT Pune (Honors in Applied AI, 8.72 CGPA). I mostly build backend systems, distributed tooling, and practical AI applications. Currently an SDET intern at Tarana Wireless working on Linux endurance automation and C++ radio debugging, and previously an AWS cloud intern at Noventiq.",
+    lookingFor:
+      "Looking for 2027 new-grad software engineering roles in backend, distributed systems, or applied AI.",
+    city: "Pune, India",
     email: "shre6745@gmail.com",
-    targetRoles: "Targeting 2027 Backend, Distributed Systems & Applied AI roles (Bengaluru, Pune, Hyderabad, Mumbai, Gurugram, Remote).",
     resumePath: "/resumes/ShreyaanBanerjeeDec.pdf",
     social: {
       github: "https://github.com/shreyaanbanerjee",
@@ -107,45 +81,18 @@ export const portfolioData: PortfolioData = {
       email: "mailto:shre6745@gmail.com",
     },
   },
-  metrics: [
-    {
-      value: "~30%",
-      label: "ENDURANCE SUITE SPEEDUP",
-      subtext: "Faster 24h+ distributed wireless test workflow (Tarana)",
-      icon: "zap",
-    },
-    {
-      value: "900+",
-      label: "COMPETITIVE PROGRAMMING",
-      subtext: "LeetCode (700d streak) · CF 1436 · CC 3★ (1701)",
-      icon: "code2",
-    },
-    {
-      value: "1st / 600K+",
-      label: "SMART INDIA HACKATHON 2024",
-      subtext: "SIH Winner (Team of 6) · Nomura KakushIN 2026 Finalist",
-      icon: "trophy",
-    },
-    {
-      value: "AIR 15K",
-      label: "JEE MAIN RANK",
-      subtext: "All India Rank (Overall) · IIIT Pune CSE",
-      icon: "trendingUp",
-    },
-  ],
   experience: [
     {
       company: "Tarana Wireless",
       role: "Software Development Engineer in Test (SDET) Intern",
       location: "Pune, India",
-      period: "Jul 2026 – Present",
-      current: true,
+      period: "Jul 2026 - Present",
       bullets: [
-        "Cut runtime of a 24+ hour, 6-phase endurance workflow by ~30% (across 50 identical runs) by parallelizing sequential phases and 4 iperf traffic models via Python multithreading and shared locks across distributed Linux hosts.",
-        "Shipped Python fault-capture and lab-safety controls for 48-hour soak runs: offloaded and purged frozen-heartbeat hardware dumps to prevent radio flash exhaustion, and added band/ping live-radio selection with clock-test reboot cleanup.",
-        "Engineered Protocol Buffers (Protobuf) telemetry ingestion into InfluxDB, MongoDB, and Redis with Python/Bash CI/CD pipelines, and designed MongoDB persistence for per-radio speed-test failures and filtered hourly cloud-link counters.",
-        "Implemented bounded historical fault search across logs, alarms, and disconnects in the Python web dashboard using normalized approximate matching (stripping variable serials and temperatures) to protect shared-service query latency.",
-        "Investigated endurance failures across tower and customer radios via log and telemetry correlation, filing 3 device-level defects in the C++ radio codebase.",
+        "Cut runtime of a 24+ hour, 6-phase endurance workflow by ~30% (measured across 50 identical runs) by parallelizing sequential phases and 4 iperf traffic models with Python multithreading and shared locks across Linux hosts.",
+        "Built soak-run fault capture and lab-safety controls: offloaded and purged frozen-heartbeat dumps so radio flash never fills up, and added band/ping live-radio selection with mandatory reboot cleanup for clock experiments.",
+        "Implemented Protocol Buffers telemetry ingestion into InfluxDB, MongoDB, and Redis alongside Python/Bash CI/CD scripts, plus MongoDB storage for per-radio speed-test failures and filtered hourly cloud-link counters.",
+        "Added bounded historical fault search across logs, alarms, and disconnects in the internal Python dashboard using normalized approximate matching (stripping variable serials and temperatures) to keep shared-service queries fast.",
+        "Debugged 48-hour live-radio endurance failures across tower and customer units via log and telemetry correlation, filing 3 device-level defects in the C++ radio codebase.",
       ],
       stack: [
         "Python",
@@ -163,12 +110,11 @@ export const portfolioData: PortfolioData = {
       company: "Noventiq India (Umbrella Infotech)",
       role: "AWS Cloud Infrastructure Intern",
       location: "Mumbai, India",
-      period: "May 2024 – Jul 2024",
-      current: false,
+      period: "May - Jul 2024",
       bullets: [
-        "Provisioned scalable AWS environments (VPCs, Auto Scaling Groups, S3) using Terraform and CloudFormation for repeatable Infrastructure-as-Code deployments.",
-        "Built centralized observability dashboards across MongoDB, InfluxDB, and Elasticsearch with automated GitHub Actions CI/CD deployment pipelines.",
-        "Engineered device-side API integration into the core testing framework to catch infrastructure regressions and integration bottlenecks.",
+        "Provisioned AWS infrastructure (VPCs, Auto Scaling Groups, S3) with Terraform and CloudFormation for repeatable environment deployments.",
+        "Set up GitHub Actions CI/CD pipelines and built a centralized observability view aggregating metrics across MongoDB, InfluxDB, and Elasticsearch.",
+        "Integrated device-side APIs into the core testing suite to catch integration and infrastructure regressions early.",
       ],
       stack: [
         "AWS",
@@ -186,46 +132,47 @@ export const portfolioData: PortfolioData = {
       id: "aegis",
       title: "Aegis",
       subtitle: "Enterprise AI Privacy Gateway",
-      summary:
-        "Reactive enterprise gateway intercepting prompts to detect PII and apply reversible tokenization before reaching external LLMs.",
-      tracks: ["Backend & Systems", "Applied AI"],
-      highlights: [
-        "Built a reactive enterprise AI privacy gateway in Java 21 and Spring Boot WebFlux performing on-the-fly PII masking and reversible cryptographic rehydration before prompts reach external LLMs.",
-        "Implemented distributed token-bucket rate limiting and 60-second TTL secret vaulting backed by Redis, PostgreSQL, and Apache Kafka for event processing with zero permanent prompt-data footprint.",
-        "Preserved prompt syntactic structure during tokenization so downstream model completions accurately detokenize without plaintext entity leakage.",
+      description:
+        "A reactive proxy in Java 21 and Spring Boot WebFlux that intercepts prompts, masks PII on the fly, and rehydrates responses before anything hits external LLMs. Uses Redis 60-second TTL secret vaulting, distributed token-bucket rate limiting, PostgreSQL, and Apache Kafka with zero permanent prompt-data footprint.",
+      stack: [
+        "Java 21",
+        "Spring Boot 3.2",
+        "Spring Cloud Gateway",
+        "Kafka",
+        "PostgreSQL",
+        "Redis",
+        "Docker",
       ],
-      stack: ["Java 21", "Spring Boot 3.2", "Spring Cloud Gateway", "Kafka", "PostgreSQL", "Redis", "Docker"],
       links: {
         github: "https://github.com/shreyaanbanerjee/Aegis",
       },
       architecture: {
         summary:
-          "High-throughput non-blocking reactive edge pipeline intercepting client prompts, executing real-time PII detection and tokenization, persisting temporary state in Redis/PostgreSQL, streaming Kafka audit logs, and detokenizing responses.",
+          "Non-blocking reactive gateway that masks sensitive tokens before external LLM inference, stores temporary mappings in Redis with a 60s TTL, logs events to Kafka/PostgreSQL, and restores masked entities on the response path.",
         steps: [
           {
             step: 1,
-            title: "Client Request Ingestion",
-            detail: "Spring WebFlux non-blocking filter intercepts payload and buffers chunks with zero-copy stream processing.",
+            title: "WebFlux Request Filter",
+            detail:
+              "Intercepts incoming prompt payloads and enforces distributed token-bucket rate limits via Redis.",
           },
           {
             step: 2,
-            title: "PII Detection & Tokenization",
-            detail: "Entity detection identifies sensitive tokens, replacing them with reversible surrogate tokens while preserving grammar.",
+            title: "PII Detection and Masking",
+            detail:
+              "Replaces detected sensitive entities with reversible surrogate tokens while keeping prompt grammar intact.",
           },
           {
             step: 3,
-            title: "Vault Cache & Kafka Audit",
-            detail: "Original entities written to Redis with 60-second TTL, backed by PostgreSQL, with Kafka streaming audit events.",
+            title: "Ephemeral Vault and Audit Stream",
+            detail:
+              "Writes token mappings to Redis with a 60-second TTL and emits audit events to Kafka and PostgreSQL without persisting raw prompts.",
           },
           {
             step: 4,
-            title: "External LLM Inference",
-            detail: "Sanitized prompt dispatched via upstream HTTP client to external LLM provider.",
-          },
-          {
-            step: 5,
-            title: "Cryptographic Rehydration",
-            detail: "Returning LLM completion is reconstituted from token vault and streamed back to the client.",
+            title: "Upstream LLM Call and Rehydration",
+            detail:
+              "Forwards the sanitized prompt to the LLM provider and swaps original values back into the completion.",
           },
         ],
         svgType: "aegis",
@@ -234,26 +181,19 @@ export const portfolioData: PortfolioData = {
     {
       id: "arthsetu",
       title: "ArthSetu",
-      subtitle: "Multi-Agent Financial Advisory Platform",
-      summary:
-        "Serverless multi-agent platform delivering compliant text and document financial guidance across 13 Indian languages. Finalist at Nomura KakushIN 2026.",
-      tracks: ["Applied AI", "Backend & Systems"],
-      highlights: [
-        "Designed an event-driven serverless backend on AWS SAM (Lambda, SQS, DynamoDB) orchestrating 5 Python agents across 16 intents and 13 Indian languages with OpenSearch RAG retrieval.",
-        "Enforced deterministic authorization and safety guardrails via Cedar policies evaluated in under 1 ms alongside 6 PII detection patterns and 8 prompt-injection checks.",
-        "Delivered voice-enabled multi-agent workflows backed by a Next.js 16 interface with verified cloud deployment.",
-      ],
+      subtitle: "Multi-Agent Financial Assistant",
+      description:
+        "Serverless multi-agent backend on AWS SAM (Lambda, SQS, DynamoDB) orchestrating 5 Python agents across 16 intents and 13 Indian languages with OpenSearch RAG retrieval. Guardrails run through AWS Cedar policies evaluated in under 1 ms alongside 6 PII patterns and 8 prompt-injection checks.",
       stack: [
         "Python",
         "Next.js 16",
         "FastAPI",
         "AWS SAM",
-        "AWS Lambda",
+        "Lambda",
         "SQS",
         "DynamoDB",
         "OpenSearch",
         "AWS Cedar",
-        "RAG",
       ],
       links: {
         github: "https://github.com/shreyaanbanerjee/ArthSetu",
@@ -261,32 +201,31 @@ export const portfolioData: PortfolioData = {
       },
       architecture: {
         summary:
-          "Serverless multi-agent architecture on AWS SAM with sub-millisecond Cedar policy governance, OpenSearch RAG retrieval, SQS task queues, and DynamoDB conversational state.",
+          "Event-driven AWS SAM backend pairing sub-millisecond Cedar policy checks with 5 specialized Python agents, OpenSearch statutory retrieval, and SQS task fanout.",
         steps: [
           {
             step: 1,
-            title: "Next.js UI & Auth Check",
-            detail: "User prompt or document uploaded; Cedar policy engine evaluates tenant and statutory compliance policies in <1ms.",
+            title: "Cedar Policy and Input Guardrails",
+            detail:
+              "Evaluates authorization policies in <1 ms and runs 6 PII patterns plus 8 prompt-injection checks before execution.",
           },
           {
             step: 2,
-            title: "Multi-Agent Orchestrator",
-            detail: "AWS Lambda orchestrator coordinates task delegation across 5 autonomous advisory and validation agents.",
+            title: "5-Agent Orchestrator",
+            detail:
+              "Routes requests across 16 financial and fraud-detection intents via AWS Lambda and SQS workers.",
           },
           {
             step: 3,
-            title: "OpenSearch RAG & DynamoDB State",
-            detail: "Retrieves statutory guidelines from OpenSearch; conversation history maintained in DynamoDB.",
+            title: "OpenSearch RAG and DynamoDB Memory",
+            detail:
+              "Retrieves verified scheme and compliance documents from OpenSearch while reading session state from DynamoDB.",
           },
           {
             step: 4,
-            title: "Async Task Execution",
-            detail: "Heavy document processing and advisory evaluations queued through AWS SQS workers.",
-          },
-          {
-            step: 5,
-            title: "13-Language Synthesizer",
-            detail: "Grounded guidance synthesized and formatted in target vernacular language.",
+            title: "13-Language Output",
+            detail:
+              "Formats grounded responses in the user's selected Indian language for the Next.js interface.",
           },
         ],
         svgType: "arthsetu",
@@ -296,14 +235,8 @@ export const portfolioData: PortfolioData = {
       id: "mahaguard",
       title: "MahaGuard AI",
       subtitle: "Legal Risk Audit Engine",
-      summary:
-        "Automated compliance and contract risk-audit engine with bounding-box citation verification and sub-second multi-page querying.",
-      tracks: ["Applied AI", "Backend & Systems"],
-      highlights: [
-        "Engineered a 3-stage legal document audit pipeline pairing a C++ layout-extraction component and PyMuPDF with a FastAPI asynchronous worker backend and Pydantic schema enforcement.",
-        "Implemented PostgreSQL (pgvector) semantic retrieval with bounding-box coordinate mapping to deliver grounded, sub-second contract querying and deterministic financial cross-checks.",
-        "Rendered interactive visual overlays over MahaRERA certificates linking audited risk severity directly back to source PDF pages.",
-      ],
+      description:
+        "Three-stage MahaRERA contract audit pipeline pairing a C++ layout-extraction component and PyMuPDF with a FastAPI async worker backend and Pydantic schema validation. PostgreSQL (pgvector) retrieval maps flagged clauses to exact PDF bounding-box coordinates for sub-second querying.",
       stack: ["FastAPI", "Python", "C++", "PyMuPDF", "PostgreSQL (pgvector)", "RAG"],
       links: {
         github: "https://github.com/shreyaanbanerjee/MahaGuard",
@@ -311,32 +244,31 @@ export const portfolioData: PortfolioData = {
       },
       architecture: {
         summary:
-          "Hybrid C++ and Python pipeline parsing multi-page contracts, storing embeddings in pgvector, executing similarity search, and generating cited risk reports.",
+          "Three-stage document pipeline combining C++ layout parsing, PyMuPDF bounding-box extraction, pgvector semantic search, and deterministic financial cross-checks.",
         steps: [
           {
             step: 1,
-            title: "Document Ingestion",
-            detail: "PDF contracts uploaded to FastAPI and parsed via C++ bindings for fast layout chunking.",
+            title: "C++ and PyMuPDF Layout Extraction",
+            detail:
+              "Parses multi-page MahaRERA PDFs and records exact page coordinates for each text block.",
           },
           {
             step: 2,
-            title: "PyMuPDF Bounding Boxes",
-            detail: "Extracts paragraph coordinates and visual bounding box offsets for every clause.",
+            title: "pgvector Indexing",
+            detail:
+              "Stores clause embeddings in PostgreSQL (pgvector) for sub-second similarity retrieval.",
           },
           {
             step: 3,
-            title: "pgvector Clause Index",
-            detail: "Generates semantic embeddings stored in PostgreSQL with pgvector for fast clause retrieval.",
+            title: "FastAPI Worker and Cross-Checks",
+            detail:
+              "Runs deterministic financial checks and schema-enforced risk scoring via Pydantic.",
           },
           {
             step: 4,
-            title: "Risk Scoring & Verification",
-            detail: "Applies risk heuristics and verification against compliance rules.",
-          },
-          {
-            step: 5,
-            title: "Cited Audit Report",
-            detail: "Outputs interactive findings with visual bounding-box overlays on source PDF pages.",
+            title: "Bounding-Box Audit View",
+            detail:
+              "Links each flagged finding directly to highlighted coordinates on the source PDF page.",
           },
         ],
         svgType: "mahaguard",
@@ -345,15 +277,9 @@ export const portfolioData: PortfolioData = {
     {
       id: "dreamcompanion",
       title: "DreamCompanion",
-      subtitle: "Real-Time AI Sports Analytics Engine",
-      summary:
-        "Interactive live sports engagement platform pairing a statistical win-probability engine with Claude LLM agents.",
-      tracks: ["Analytics & Systems", "Applied AI"],
-      highlights: [
-        "Combined a statistical win-probability engine with Claude LLM agents on AWS Amplify for real-time sports analytics.",
-        "Built a high-throughput live match-statistics ingestion pipeline to dynamically update predictive win probabilities.",
-        "Optimized WebSocket streams and API payload structures for low-latency live updates during peak traffic spikes.",
-      ],
+      subtitle: "Real-Time Sports Analytics Engine",
+      description:
+        "Live match companion combining a statistical win-probability engine with Claude LLM agents on AWS Amplify and Lambda. Built a high-throughput match-statistics ingestion pipeline and optimized WebSocket payloads to keep live updates responsive under traffic spikes.",
       stack: [
         "React 18",
         "Vite",
@@ -362,7 +288,7 @@ export const portfolioData: PortfolioData = {
         "Statistical Modeling",
         "Claude API",
         "AWS Amplify",
-        "AWS Lambda",
+        "Lambda",
       ],
       links: {
         github: "https://github.com/shreyaanbanerjee/DreamCompanion",
@@ -370,32 +296,31 @@ export const portfolioData: PortfolioData = {
       },
       architecture: {
         summary:
-          "Low-latency streaming architecture ingesting live match telemetry, evaluating statistical win probabilities with Claude agents, and pushing updates over WebSockets.",
+          "Streaming telemetry pipeline updating statistical win probabilities in real time and broadcasting delta updates over WebSockets alongside AWS Lambda AI commentary.",
         steps: [
           {
             step: 1,
-            title: "Live Feed Ingestion",
-            detail: "Match telemetry streams parsed in real time into structured statistical metrics.",
+            title: "Match Telemetry Ingestion",
+            detail:
+              "Processes live ball-by-ball statistics through a FastAPI ingestion pipeline.",
           },
           {
             step: 2,
-            title: "Statistical Win-Prob Engine",
-            detail: "Calculates updated win probabilities as match events evolve dynamically.",
+            title: "Win-Probability Engine",
+            detail:
+              "Recomputes live win probabilities dynamically as match state updates.",
           },
           {
             step: 3,
-            title: "Claude Reasoning Agent",
-            detail: "Translates probability shifts and tactical scenarios into contextual match analytics.",
+            title: "WebSocket Delta Broadcast",
+            detail:
+              "Streams compact payloads to connected clients during concurrent traffic spikes.",
           },
           {
             step: 4,
-            title: "Optimized WebSocket Push",
-            detail: "Broadcasts delta updates to clients with low latency under traffic spikes.",
-          },
-          {
-            step: 5,
-            title: "AWS Amplify Client",
-            detail: "Renders real-time probability charts and analytics dialogs.",
+            title: "Claude Agent Endpoint",
+            detail:
+              "Serves tactical match Q&A through an AWS Lambda API backed by Claude.",
           },
         ],
         svgType: "dreamcompanion",
@@ -405,118 +330,33 @@ export const portfolioData: PortfolioData = {
   skills: [
     {
       category: "Languages",
-      skills: ["Java (Java 21)", "Python", "C++", "SQL", "Bash", "TypeScript / JavaScript"],
+      items: "Java (Java 21), Python, C++, SQL, Bash, TypeScript, JavaScript",
     },
     {
-      category: "Backend & Distributed",
-      skills: [
-        "Spring Boot",
-        "Spring WebFlux",
-        "FastAPI",
-        "Next.js",
-        "Node.js",
-        "REST APIs",
-        "WebSockets",
-        "Protocol Buffers",
-      ],
+      category: "Backend & Systems",
+      items: "Spring Boot, Spring WebFlux, FastAPI, Next.js, Node.js, REST APIs, WebSockets, Protocol Buffers",
     },
     {
-      category: "Data, Cloud & DevOps",
-      skills: [
-        "AWS Lambda",
-        "AWS SAM",
-        "DynamoDB",
-        "SQS",
-        "S3 & VPC",
-        "Docker",
-        "Terraform",
-        "CloudFormation",
-        "Apache Kafka",
-        "PostgreSQL (pgvector)",
-        "Redis",
-        "MongoDB",
-        "InfluxDB",
-        "OpenSearch",
-        "Linux",
-        "CI/CD",
-      ],
+      category: "Data & Cloud",
+      items: "AWS (Lambda, SAM, DynamoDB, SQS, S3, VPC), Docker, Terraform, CloudFormation, Apache Kafka, PostgreSQL (pgvector), Redis, MongoDB, InfluxDB, OpenSearch, Linux, CI/CD",
     },
     {
-      category: "Applied AI & Quant",
-      skills: [
-        "LLMs",
-        "RAG",
-        "Multi-Agent Systems",
-        "NeMo Guardrails",
-        "Statistical Modeling",
-        "Probability & Statistics",
-        "Data Structures & Algorithms",
-      ],
+      category: "Applied AI",
+      items: "LLMs, RAG, Multi-Agent Systems, AWS Cedar, NeMo Guardrails, Statistical Modeling, Data Structures & Algorithms",
     },
   ],
-  education: {
-    institution: "Indian Institute of Information Technology (IIIT) Pune",
-    degree: "B.Tech. in Computer Science & Engineering",
-    honors: "Honors in Applied AI",
-    period: "Aug 2023 – May 2027",
-    cgpa: "8.72 / 10",
-    honorsCgpa: "8.75 / 10",
-    coursework: [
-      "Data Structures & Algorithms",
-      "Operating Systems",
-      "Computer Networks",
-      "DBMS",
-      "Machine Learning",
-      "Probability & Statistics",
-    ],
-    academicMilestones: [
-      "Honors in Applied AI",
-      "Class X CISCE: 92.8%",
+  background: {
+    education: {
+      institution: "IIIT Pune",
+      detail: "B.Tech. in Computer Science & Engineering, Honors in Applied AI (8.72 CGPA, Honors 8.75)",
+      period: "2023 - 2027",
+      coursework: "Data Structures & Algorithms, Operating Systems, Computer Networks, DBMS, Machine Learning, Probability & Statistics",
+    },
+    achievements: [
+      "1st place out of 600,000+ participants at Smart India Hackathon 2024 (led a team of 6).",
+      "Finalist at Nomura KakushIN Hackathon 2026 (ArthSetu) and 1st place at HackinIIITP (QUIRA).",
+      "Competitive programming: Codeforces Specialist (1436), CodeChef 3-Star (1701), and 900+ LeetCode problems solved (700-day streak).",
+      "AIR 15K in JEE Main; Class X CISCE 92.8%.",
     ],
   },
-  achievements: [
-    {
-      title: "1st Place — Smart India Hackathon 2024",
-      detail: "Led a team of 6 engineers to win 1st prize nationwide among 600,000+ registered participants.",
-      highlight: true,
-    },
-    {
-      title: "Finalist — Nomura KakushIN Hackathon 2026",
-      detail: "Selected as nationwide finalist for building ArthSetu multi-agent financial compliance engine.",
-      highlight: true,
-    },
-    {
-      title: "1st Place — HackinIIITP Algorithmic Coding Hackathon",
-      detail: "Won first prize in university algorithmic hackathon organized by QUIRA coding club.",
-      highlight: false,
-    },
-    {
-      title: "Competitive Programming Milestones",
-      detail: "Codeforces Specialist (1436) · CodeChef 3-Star (1701) · 900+ LeetCode problems solved with 700-day streak.",
-      highlight: true,
-    },
-    {
-      title: "JEE Main — AIR 15K",
-      detail: "Secured All India Rank 15K overall in JEE Main.",
-      highlight: false,
-    },
-  ],
-  technicalArticles: [
-    {
-      title: "Reversible PII Tokenization at the LLM Edge with Java 21 & Spring WebFlux",
-      tag: "Upcoming Write-Up",
-      description:
-        "Designing surrogate masking pipelines that protect enterprise sensitive data before external LLM inference without losing downstream context.",
-      summaryModal:
-        "A deep architectural exploration into non-blocking WebFlux filters, deterministic surrogate token swapping, Redis TTL caching for entity vaults, and Kafka compliance streaming to safeguard enterprise data sent to commercial LLMs.",
-    },
-    {
-      title: "Cutting a 24-Hour Fixed-Wireless Endurance Suite by 30% with Python Concurrency",
-      tag: "Upcoming Write-Up",
-      description:
-        "A deep dive into synchronizing distributed multi-phase test runs across heterogeneous Linux hosts, tackling race conditions, and persisting Protobuf health metrics.",
-      summaryModal:
-        "Technical breakdown of transitioning sequential fixed-wireless test phases and multiple iperf traffic profiles into parallel execution using Python threading, shared synchronization primitives, safe heartbeat recovery, and Protobuf telemetry pipelines.",
-    },
-  ],
 };

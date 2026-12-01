@@ -3,14 +3,16 @@ import React from "react";
 export function AegisDiagram() {
   return (
     <svg
-      viewBox="0 0 860 280"
-      className="w-full h-auto text-slate-800 dark:text-slate-100 font-mono text-[11px]"
+      viewBox="0 0 860 270"
+      className="w-full h-auto font-mono text-[11px]"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="Aegis reactive privacy gateway architecture diagram"
     >
       <defs>
         <marker
-          id="arrow-blue"
+          id="aegis-arrow"
           viewBox="0 0 10 10"
           refX="8"
           refY="5"
@@ -18,10 +20,10 @@ export function AegisDiagram() {
           markerHeight="6"
           orient="auto-start-reverse"
         >
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8" />
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent)" />
         </marker>
         <marker
-          id="arrow-muted"
+          id="aegis-arrow-muted"
           viewBox="0 0 10 10"
           refX="8"
           refY="5"
@@ -29,86 +31,73 @@ export function AegisDiagram() {
           markerHeight="6"
           orient="auto-start-reverse"
         >
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B" />
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-muted)" />
         </marker>
-        <linearGradient id="grad-card" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#1E293B" stopOpacity="0.8" />
-          <stop offset="100%" stopColor="#0F172A" stopOpacity="0.95" />
-        </linearGradient>
       </defs>
 
-      {/* Box 1: Client Application */}
+      <rect x="0" y="0" width="860" height="270" rx="8" fill="var(--diagram-bg)" />
+
+      {/* Client App */}
       <g>
-        <rect x="20" y="70" width="130" height="90" rx="8" fill="#181822" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
-        <rect x="20" y="70" width="130" height="24" rx="8" fill="#22222E" />
-        <text x="32" y="86" fill="#38BDF8" fontWeight="600" fontSize="11">CLIENT APP</text>
-        <text x="32" y="112" fill="#94A3B8" fontSize="10">Enterprise User</text>
-        <text x="32" y="128" fill="#64748B" fontSize="9">Prompt w/ PII</text>
-        <circle cx="134" cy="82" r="3" fill="#10B981" />
+        <rect x="20" y="90" width="125" height="88" rx="6" fill="var(--diagram-node)" stroke="var(--diagram-border)" strokeWidth="1" />
+        <rect x="20" y="90" width="125" height="24" rx="6" fill="var(--diagram-header)" />
+        <text x="32" y="106" fill="var(--diagram-text)" fontWeight="600" fontSize="11">CLIENT APP</text>
+        <text x="32" y="132" fill="var(--diagram-muted)" fontSize="10">Internal Service</text>
+        <text x="32" y="148" fill="var(--diagram-muted)" fontSize="9">Prompt w/ PII</text>
       </g>
 
-      {/* Path Client -> Gateway */}
-      <path d="M 150 105 L 210 105" stroke="#38BDF8" strokeWidth="1.5" strokeDasharray="3 3" markerEnd="url(#arrow-blue)" />
-      <text x="156" y="96" fill="#64748B" fontSize="9">HTTP POST</text>
+      <path d="M 145 112 L 200 112" stroke="var(--diagram-accent)" strokeWidth="1.2" markerEnd="url(#aegis-arrow)" />
+      <text x="154" y="104" fill="var(--diagram-muted)" fontSize="9">POST</text>
 
-      {/* Box 2: Spring WebFlux Gateway (Boundary Container) */}
+      {/* Spring WebFlux Gateway */}
       <g>
-        <rect x="210" y="30" width="280" height="200" rx="10" fill="#12121A" stroke="#38BDF8" strokeWidth="1.2" strokeOpacity="0.4" />
-        <rect x="210" y="30" width="280" height="26" rx="10" fill="#1E1E2C" />
-        <text x="224" y="47" fill="#F8FAFC" fontWeight="600" fontSize="11">AEGIS GATEWAY (Java 21 / WebFlux)</text>
+        <rect x="192" y="34" width="268" height="196" rx="8" fill="var(--diagram-node)" stroke="var(--diagram-border)" strokeWidth="1.2" />
+        <rect x="192" y="34" width="268" height="26" rx="8" fill="var(--diagram-header)" />
+        <text x="204" y="51" fill="var(--diagram-text)" fontWeight="600" fontSize="10.5">AEGIS GATEWAY (Java 21 / WebFlux)</text>
 
-        {/* Sub-node 1: Interceptor & PII Detector */}
-        <rect x="226" y="70" width="248" height="60" rx="6" fill="#1A1A26" stroke="rgba(255,255,255,0.08)" />
-        <text x="238" y="90" fill="#38BDF8" fontWeight="600" fontSize="10">PII Detector & Tokenizer</text>
-        <text x="238" y="106" fill="#94A3B8" fontSize="9">Regex + Local NER Engine</text>
-        <text x="238" y="119" fill="#64748B" fontSize="8.5">Reversible Surrogate Masking</text>
+        <rect x="206" y="74" width="240" height="64" rx="5" fill="var(--diagram-bg)" stroke="var(--diagram-border)" strokeWidth="1" />
+        <text x="218" y="93" fill="var(--diagram-text)" fontWeight="600" fontSize="10">Rate Limiter &amp; PII Masker</text>
+        <text x="218" y="109" fill="var(--diagram-muted)" fontSize="9">Redis Token Bucket</text>
+        <text x="218" y="124" fill="var(--diagram-muted)" fontSize="9">Reversible Surrogate Tokens</text>
 
-        {/* Sub-node 2: Detokenizer */}
-        <rect x="226" y="150" width="248" height="60" rx="6" fill="#1A1A26" stroke="rgba(255,255,255,0.08)" />
-        <text x="238" y="170" fill="#10B981" fontWeight="600" fontSize="10">Response Reconstitution</text>
-        <text x="238" y="186" fill="#94A3B8" fontSize="9">Re-attaches original values</text>
-        <text x="238" y="199" fill="#64748B" fontSize="8.5">Deterministic Token Swapping</text>
+        <rect x="206" y="152" width="240" height="64" rx="5" fill="var(--diagram-bg)" stroke="var(--diagram-border)" strokeWidth="1" />
+        <text x="218" y="171" fill="var(--diagram-text)" fontWeight="600" fontSize="10">Response Rehydration</text>
+        <text x="218" y="187" fill="var(--diagram-muted)" fontSize="9">Restores Masked Entities</text>
+        <text x="218" y="202" fill="var(--diagram-muted)" fontSize="9">Zero Raw Prompt Storage</text>
       </g>
 
-      {/* Vault / Audit Streams (Bottom-Left) */}
+      {/* Vault & Kafka placed cleanly above and below the LLM corridor */}
       <g>
-        {/* Token Vault: Redis + Postgres */}
-        <rect x="530" y="30" width="150" height="70" rx="6" fill="#151722" stroke="rgba(255,255,255,0.1)" strokeWidth="1" />
-        <text x="542" y="50" fill="#F8FAFC" fontWeight="600" fontSize="10">TOKEN VAULT</text>
-        <text x="542" y="68" fill="#38BDF8" fontSize="9">Redis (TTL Cache)</text>
-        <text x="542" y="83" fill="#94A3B8" fontSize="8.5">PostgreSQL (Audit)</text>
+        <rect x="505" y="16" width="165" height="68" rx="6" fill="var(--diagram-node)" stroke="var(--diagram-border)" strokeWidth="1" />
+        <text x="517" y="36" fill="var(--diagram-text)" fontWeight="600" fontSize="10">TOKEN VAULT</text>
+        <text x="517" y="54" fill="var(--diagram-muted)" fontSize="9">Redis (60s TTL)</text>
+        <text x="517" y="70" fill="var(--diagram-muted)" fontSize="9">Rate-Limit Counters</text>
 
-        {/* Kafka Stream */}
-        <rect x="530" y="120" width="150" height="50" rx="6" fill="#151722" stroke="rgba(255,255,255,0.1)" strokeWidth="1" />
-        <text x="542" y="140" fill="#F8FAFC" fontWeight="600" fontSize="10">KAFKA AUDIT</text>
-        <text x="542" y="156" fill="#94A3B8" fontSize="9">Compliance Log Stream</text>
+        <rect x="505" y="192" width="165" height="62" rx="6" fill="var(--diagram-node)" stroke="var(--diagram-border)" strokeWidth="1" />
+        <text x="517" y="212" fill="var(--diagram-text)" fontWeight="600" fontSize="10">KAFKA + POSTGRES</text>
+        <text x="517" y="230" fill="var(--diagram-muted)" fontSize="9">Billing &amp; Audit Events</text>
       </g>
 
-      {/* Connectors Gateway -> Vault / Kafka */}
-      <path d="M 474 88 L 530 65" stroke="#38BDF8" strokeWidth="1" markerEnd="url(#arrow-blue)" />
-      <path d="M 474 110 L 530 135" stroke="#64748B" strokeWidth="1" strokeDasharray="3 3" markerEnd="url(#arrow-muted)" />
-      <path d="M 530 80 L 474 165" stroke="#10B981" strokeWidth="1" strokeDasharray="2 2" markerEnd="url(#arrow-blue)" />
+      <path d="M 446 92 L 501 52" stroke="var(--diagram-muted)" strokeWidth="1.1" strokeDasharray="3 3" markerEnd="url(#aegis-arrow-muted)" />
+      <path d="M 446 126 L 501 214" stroke="var(--diagram-muted)" strokeWidth="1.1" strokeDasharray="3 3" markerEnd="url(#aegis-arrow-muted)" />
 
-      {/* External LLM Provider */}
+      {/* External LLM */}
       <g>
-        <rect x="720" y="70" width="125" height="90" rx="8" fill="#181822" stroke="#10B981" strokeWidth="1" />
-        <rect x="720" y="70" width="125" height="24" rx="8" fill="#1C2622" />
-        <text x="732" y="86" fill="#10B981" fontWeight="600" fontSize="11">EXTERNAL LLM</text>
-        <text x="732" y="112" fill="#94A3B8" fontSize="10">OpenAI / Claude</text>
-        <text x="732" y="128" fill="#64748B" fontSize="9">Safe Masked Prompt</text>
+        <rect x="715" y="90" width="125" height="88" rx="6" fill="var(--diagram-node)" stroke="var(--diagram-border)" strokeWidth="1" />
+        <rect x="715" y="90" width="125" height="24" rx="6" fill="var(--diagram-header)" />
+        <text x="727" y="106" fill="var(--diagram-text)" fontWeight="600" fontSize="10.5">EXTERNAL LLM</text>
+        <text x="727" y="132" fill="var(--diagram-muted)" fontSize="9.5">Sanitized Prompt</text>
+        <text x="727" y="148" fill="var(--diagram-muted)" fontSize="9">No Plaintext PII</text>
       </g>
 
-      {/* Gateway -> External LLM */}
-      <path d="M 474 95 C 600 95, 620 95, 720 95" stroke="#38BDF8" strokeWidth="1.5" markerEnd="url(#arrow-blue)" />
-      <text x="690" y="88" fill="#38BDF8" fontSize="8.5">Masked</text>
+      <path d="M 460 112 L 711 112" stroke="var(--diagram-accent)" strokeWidth="1.2" markerEnd="url(#aegis-arrow)" />
+      <text x="560" y="105" fill="var(--diagram-muted)" fontSize="9">Masked Prompt</text>
 
-      {/* External LLM -> Detokenizer */}
-      <path d="M 720 135 C 620 135, 580 180, 474 180" stroke="#10B981" strokeWidth="1.5" strokeDasharray="3 3" markerEnd="url(#arrow-blue)" />
-      <text x="650" y="160" fill="#10B981" fontSize="8.5">Completion</text>
+      <path d="M 715 156 L 450 172" stroke="var(--diagram-accent)" strokeWidth="1.2" strokeDasharray="3 3" markerEnd="url(#aegis-arrow)" />
+      <text x="560" y="154" fill="var(--diagram-muted)" fontSize="9">Completion</text>
 
-      {/* Detokenizer -> Client Return */}
-      <path d="M 226 180 C 170 180, 160 145, 150 145" stroke="#10B981" strokeWidth="1.5" markerEnd="url(#arrow-blue)" />
-      <text x="145" y="172" fill="#10B981" fontSize="8.5">Detokenized</text>
+      <path d="M 206 178 C 170 178, 160 154, 149 154" stroke="var(--diagram-accent)" strokeWidth="1.2" markerEnd="url(#aegis-arrow)" />
+      <text x="148" y="192" fill="var(--diagram-muted)" fontSize="9">Rehydrated</text>
     </svg>
   );
 }
@@ -116,85 +105,79 @@ export function AegisDiagram() {
 export function ArthSetuDiagram() {
   return (
     <svg
-      viewBox="0 0 860 270"
-      className="w-full h-auto text-slate-800 dark:text-slate-100 font-mono text-[11px]"
+      viewBox="0 0 860 265"
+      className="w-full h-auto font-mono text-[11px]"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="ArthSetu serverless multi-agent architecture diagram"
     >
       <defs>
-        <marker id="arrow-arth" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8" />
-        </marker>
-        <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981" />
+        <marker id="arth-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent)" />
         </marker>
       </defs>
 
-      {/* Box 1: Next.js Client */}
+      <rect x="0" y="0" width="860" height="265" rx="8" fill="var(--diagram-bg)" />
+
+      {/* Next.js UI */}
       <g>
-        <rect x="20" y="80" width="130" height="85" rx="8" fill="#181822" stroke="rgba(255,255,255,0.12)" />
-        <rect x="20" y="80" width="130" height="22" rx="8" fill="#22222E" />
-        <text x="32" y="95" fill="#38BDF8" fontWeight="600" fontSize="10">NEXT.JS UI</text>
-        <text x="32" y="120" fill="#94A3B8" fontSize="9.5">13 Vernacular Langs</text>
-        <text x="32" y="136" fill="#64748B" fontSize="8.5">Audio & Doc Upload</text>
+        <rect x="20" y="80" width="130" height="86" rx="6" fill="var(--diagram-node)" stroke="var(--diagram-border)" strokeWidth="1" />
+        <rect x="20" y="80" width="130" height="22" rx="6" fill="var(--diagram-header)" />
+        <text x="32" y="95" fill="var(--diagram-text)" fontWeight="600" fontSize="10">NEXT.JS 16 UI</text>
+        <text x="32" y="120" fill="var(--diagram-muted)" fontSize="9.5">13 Indian Languages</text>
+        <text x="32" y="136" fill="var(--diagram-muted)" fontSize="9">Voice &amp; Doc Input</text>
       </g>
 
-      {/* Arrow Client -> Gateway */}
-      <path d="M 150 120 L 195 120" stroke="#38BDF8" strokeWidth="1.5" markerEnd="url(#arrow-arth)" />
+      <path d="M 150 123 L 191 123" stroke="var(--diagram-accent)" strokeWidth="1.2" markerEnd="url(#arth-arrow)" />
 
-      {/* Box 2: API Gateway + Cedar */}
+      {/* Cedar + Guardrails */}
       <g>
-        <rect x="195" y="65" width="140" height="115" rx="8" fill="#14141E" stroke="rgba(255,255,255,0.15)" />
-        <text x="207" y="85" fill="#F8FAFC" fontWeight="600" fontSize="10">API GATEWAY</text>
-        <rect x="207" y="100" width="116" height="32" rx="4" fill="#1E202E" stroke="#38BDF8" strokeWidth="0.8" />
-        <text x="216" y="115" fill="#38BDF8" fontWeight="600" fontSize="9">Cedar Policy Engine</text>
-        <text x="216" y="126" fill="#94A3B8" fontSize="7.5">RBAC & Regulatory Gates</text>
-        <text x="207" y="152" fill="#64748B" fontSize="8.5">JWT Auth & Rate Limit</text>
+        <rect x="195" y="65" width="145" height="116" rx="6" fill="var(--diagram-node)" stroke="var(--diagram-border)" strokeWidth="1" />
+        <text x="207" y="85" fill="var(--diagram-text)" fontWeight="600" fontSize="10">POLICY GATE</text>
+        <rect x="207" y="98" width="121" height="36" rx="4" fill="var(--diagram-bg)" stroke="var(--diagram-border)" strokeWidth="1" />
+        <text x="215" y="113" fill="var(--diagram-text)" fontWeight="600" fontSize="9">AWS Cedar (&lt;1 ms)</text>
+        <text x="215" y="126" fill="var(--diagram-muted)" fontSize="8">Deterministic Rules</text>
+        <text x="207" y="152" fill="var(--diagram-muted)" fontSize="8.5">6 PII + 8 Injection</text>
+        <text x="207" y="166" fill="var(--diagram-muted)" fontSize="8.5">Checks</text>
       </g>
 
-      {/* Arrow Gateway -> Lambda Orchestrator */}
-      <path d="M 335 120 L 380 120" stroke="#38BDF8" strokeWidth="1.5" markerEnd="url(#arrow-arth)" />
+      <path d="M 340 123 L 376 123" stroke="var(--diagram-accent)" strokeWidth="1.2" markerEnd="url(#arth-arrow)" />
 
-      {/* Box 3: Lambda Orchestrator & Agents */}
+      {/* AWS SAM Orchestrator */}
       <g>
-        <rect x="380" y="35" width="220" height="180" rx="10" fill="#12121A" stroke="#38BDF8" strokeWidth="1.2" strokeOpacity="0.4" />
-        <rect x="380" y="35" width="220" height="24" rx="10" fill="#1E1E2C" />
-        <text x="394" y="51" fill="#F8FAFC" fontWeight="600" fontSize="10.5">AWS SAM ORCHESTRATOR</text>
-        
-        {/* Agent 1 */}
-        <rect x="394" y="70" width="192" height="34" rx="4" fill="#1C1C28" stroke="rgba(255,255,255,0.06)" />
-        <text x="404" y="85" fill="#38BDF8" fontWeight="600" fontSize="9">Research Agent</text>
-        <text x="404" y="97" fill="#94A3B8" fontSize="8">OpenSearch RAG Retrieval</text>
+        <rect x="380" y="34" width="225" height="184" rx="8" fill="var(--diagram-node)" stroke="var(--diagram-border)" strokeWidth="1.2" />
+        <rect x="380" y="34" width="225" height="24" rx="8" fill="var(--diagram-header)" />
+        <text x="394" y="50" fill="var(--diagram-text)" fontWeight="600" fontSize="10">AWS SAM (Lambda + SQS)</text>
 
-        {/* Agent 2 */}
-        <rect x="394" y="112" width="192" height="34" rx="4" fill="#1C1C28" stroke="rgba(255,255,255,0.06)" />
-        <text x="404" y="127" fill="#10B981" fontWeight="600" fontSize="9">Quant & Compliance Agent</text>
-        <text x="404" y="139" fill="#94A3B8" fontSize="8">SEBI/RBI Rules via SQS Queue</text>
+        <rect x="394" y="68" width="197" height="38" rx="4" fill="var(--diagram-bg)" stroke="var(--diagram-border)" strokeWidth="1" />
+        <text x="404" y="84" fill="var(--diagram-text)" fontWeight="600" fontSize="9">5 Python Agents</text>
+        <text x="404" y="97" fill="var(--diagram-muted)" fontSize="8.5">16 Financial &amp; Fraud Intents</text>
 
-        {/* Agent 3 */}
-        <rect x="394" y="154" width="192" height="42" rx="4" fill="#1C1C28" stroke="rgba(255,255,255,0.06)" />
-        <text x="404" y="169" fill="#F59E0B" fontWeight="600" fontSize="9">13-Lang Synthesizer</text>
-        <text x="404" y="181" fill="#94A3B8" fontSize="8">Hallucination Curbing & Citations</text>
+        <rect x="394" y="114" width="197" height="38" rx="4" fill="var(--diagram-bg)" stroke="var(--diagram-border)" strokeWidth="1" />
+        <text x="404" y="130" fill="var(--diagram-text)" fontWeight="600" fontSize="9">FastAPI Service</text>
+        <text x="404" y="143" fill="var(--diagram-muted)" fontSize="8.5">Async Queue &amp; Validation</text>
+
+        <rect x="394" y="160" width="197" height="44" rx="4" fill="var(--diagram-bg)" stroke="var(--diagram-border)" strokeWidth="1" />
+        <text x="404" y="176" fill="var(--diagram-text)" fontWeight="600" fontSize="9">13-Language Output</text>
+        <text x="404" y="190" fill="var(--diagram-muted)" fontSize="8.5">Grounded Citations</text>
       </g>
 
-      {/* Box 4: OpenSearch & DynamoDB State */}
+      {/* OpenSearch & DynamoDB */}
       <g>
-        {/* OpenSearch RAG */}
-        <rect x="650" y="45" width="190" height="65" rx="6" fill="#161824" stroke="rgba(255,255,255,0.1)" />
-        <text x="662" y="65" fill="#F8FAFC" fontWeight="600" fontSize="10">OPENSEARCH RAG</text>
-        <text x="662" y="82" fill="#38BDF8" fontSize="9">Hybrid Dense + BM25</text>
-        <text x="662" y="96" fill="#64748B" fontSize="8">Financial Statutory Docs</text>
+        <rect x="650" y="45" width="190" height="68" rx="6" fill="var(--diagram-node)" stroke="var(--diagram-border)" strokeWidth="1" />
+        <text x="662" y="65" fill="var(--diagram-text)" fontWeight="600" fontSize="10">OPENSEARCH RAG</text>
+        <text x="662" y="83" fill="var(--diagram-muted)" fontSize="9">Statutory &amp; Scheme Docs</text>
+        <text x="662" y="98" fill="var(--diagram-muted)" fontSize="8.5">Compliance Retrieval</text>
 
-        {/* DynamoDB & SQS */}
-        <rect x="650" y="125" width="190" height="75" rx="6" fill="#161824" stroke="rgba(255,255,255,0.1)" />
-        <text x="662" y="145" fill="#F8FAFC" fontWeight="600" fontSize="10">DYNAMODB & SQS</text>
-        <text x="662" y="162" fill="#10B981" fontSize="9">Multi-Session Conversational State</text>
-        <text x="662" y="176" fill="#64748B" fontSize="8">Asynchronous Task Queue</text>
+        <rect x="650" y="130" width="190" height="72" rx="6" fill="var(--diagram-node)" stroke="var(--diagram-border)" strokeWidth="1" />
+        <text x="662" y="150" fill="var(--diagram-text)" fontWeight="600" fontSize="10">DYNAMODB &amp; SQS</text>
+        <text x="662" y="168" fill="var(--diagram-muted)" fontSize="9">Conversational Memory</text>
+        <text x="662" y="183" fill="var(--diagram-muted)" fontSize="8.5">Async Worker Tasks</text>
       </g>
 
-      {/* Connectors Lambda -> Storage */}
-      <path d="M 586 87 L 650 78" stroke="#38BDF8" strokeWidth="1.2" markerEnd="url(#arrow-arth)" />
-      <path d="M 586 130 L 650 155" stroke="#10B981" strokeWidth="1.2" markerEnd="url(#arrow-green)" />
+      <path d="M 591 87 L 646 79" stroke="var(--diagram-accent)" strokeWidth="1.1" markerEnd="url(#arth-arrow)" />
+      <path d="M 591 134 L 646 158" stroke="var(--diagram-accent)" strokeWidth="1.1" markerEnd="url(#arth-arrow)" />
     </svg>
   );
 }
@@ -202,68 +185,72 @@ export function ArthSetuDiagram() {
 export function MahaGuardDiagram() {
   return (
     <svg
-      viewBox="0 0 860 270"
-      className="w-full h-auto text-slate-800 dark:text-slate-100 font-mono text-[11px]"
+      viewBox="0 0 860 260"
+      className="w-full h-auto font-mono text-[11px]"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="MahaGuard AI legal risk audit architecture diagram"
     >
       <defs>
-        <marker id="arrow-maha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8" />
+        <marker id="maha-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent)" />
         </marker>
       </defs>
 
+      <rect x="0" y="0" width="860" height="260" rx="8" fill="var(--diagram-bg)" />
+
       {/* PDF Upload */}
       <g>
-        <rect x="20" y="80" width="120" height="85" rx="8" fill="#181822" stroke="rgba(255,255,255,0.12)" />
-        <rect x="20" y="80" width="120" height="22" rx="8" fill="#22222E" />
-        <text x="32" y="95" fill="#EF4444" fontWeight="600" fontSize="10">CONTRACT PDF</text>
-        <text x="32" y="120" fill="#94A3B8" fontSize="9">Multi-Page Docs</text>
-        <text x="32" y="136" fill="#64748B" fontSize="8.5">Legal Agreements</text>
+        <rect x="20" y="80" width="120" height="86" rx="6" fill="var(--diagram-node)" stroke="var(--diagram-border)" strokeWidth="1" />
+        <rect x="20" y="80" width="120" height="22" rx="6" fill="var(--diagram-header)" />
+        <text x="32" y="95" fill="var(--diagram-text)" fontWeight="600" fontSize="10">CONTRACT PDF</text>
+        <text x="32" y="120" fill="var(--diagram-muted)" fontSize="9">MahaRERA Filings</text>
+        <text x="32" y="136" fill="var(--diagram-muted)" fontSize="8.5">Multi-Page Input</text>
       </g>
 
-      <path d="M 140 120 L 180 120" stroke="#38BDF8" strokeWidth="1.5" markerEnd="url(#arrow-maha)" />
+      <path d="M 140 123 L 176 123" stroke="var(--diagram-accent)" strokeWidth="1.2" markerEnd="url(#maha-arrow)" />
 
-      {/* Extraction Engine */}
+      {/* Stage 1: Extraction */}
       <g>
-        <rect x="180" y="55" width="170" height="135" rx="8" fill="#14141E" stroke="rgba(255,255,255,0.15)" />
-        <text x="194" y="78" fill="#F8FAFC" fontWeight="600" fontSize="10.5">EXTRACTION ENGINE</text>
-        
-        <rect x="194" y="90" width="142" height="38" rx="4" fill="#1D1D2B" stroke="#38BDF8" strokeWidth="0.8" />
-        <text x="204" y="105" fill="#38BDF8" fontWeight="600" fontSize="9">C++ Parser Bindings</text>
-        <text x="204" y="118" fill="#94A3B8" fontSize="8">Sub-second Layout Chunking</text>
+        <rect x="180" y="54" width="175" height="138" rx="6" fill="var(--diagram-node)" stroke="var(--diagram-border)" strokeWidth="1" />
+        <text x="194" y="76" fill="var(--diagram-text)" fontWeight="600" fontSize="10">1. EXTRACTION</text>
 
-        <rect x="194" y="136" width="142" height="42" rx="4" fill="#1D1D2B" />
-        <text x="204" y="151" fill="#10B981" fontWeight="600" fontSize="9">PyMuPDF Bounding Box</text>
-        <text x="204" y="164" fill="#94A3B8" fontSize="8">Visual Offset & Coordinates</text>
+        <rect x="194" y="90" width="147" height="38" rx="4" fill="var(--diagram-bg)" stroke="var(--diagram-border)" strokeWidth="1" />
+        <text x="204" y="106" fill="var(--diagram-text)" fontWeight="600" fontSize="9">C++ Layout Parser</text>
+        <text x="204" y="119" fill="var(--diagram-muted)" fontSize="8">Fast Structural Chunking</text>
+
+        <rect x="194" y="138" width="147" height="40" rx="4" fill="var(--diagram-bg)" stroke="var(--diagram-border)" strokeWidth="1" />
+        <text x="204" y="154" fill="var(--diagram-text)" fontWeight="600" fontSize="9">PyMuPDF Boxes</text>
+        <text x="204" y="167" fill="var(--diagram-muted)" fontSize="8">Page &amp; BBox Coordinates</text>
       </g>
 
-      <path d="M 350 120 L 390 120" stroke="#38BDF8" strokeWidth="1.5" markerEnd="url(#arrow-maha)" />
+      <path d="M 355 123 L 391 123" stroke="var(--diagram-accent)" strokeWidth="1.2" markerEnd="url(#maha-arrow)" />
 
-      {/* Vector Store & Fast API */}
+      {/* Stage 2: FastAPI + pgvector */}
       <g>
-        <rect x="390" y="45" width="220" height="160" rx="8" fill="#12121A" stroke="#38BDF8" strokeWidth="1.2" strokeOpacity="0.4" />
-        <text x="404" y="68" fill="#F8FAFC" fontWeight="600" fontSize="11">FASTAPI & PGVECTOR</text>
-        
-        <rect x="404" y="82" width="192" height="42" rx="4" fill="#1A1A26" />
-        <text x="414" y="98" fill="#38BDF8" fontWeight="600" fontSize="9.5">Postgres (pgvector)</text>
-        <text x="414" y="112" fill="#94A3B8" fontSize="8">HNSW Indexing · Cosine Distance</text>
+        <rect x="395" y="44" width="225" height="158" rx="6" fill="var(--diagram-node)" stroke="var(--diagram-border)" strokeWidth="1.2" />
+        <text x="409" y="66" fill="var(--diagram-text)" fontWeight="600" fontSize="10">2. FASTAPI &amp; PGVECTOR</text>
 
-        <rect x="404" y="132" width="192" height="52" rx="4" fill="#1A1A26" />
-        <text x="414" y="148" fill="#F59E0B" fontWeight="600" fontSize="9.5">Risk-Scoring Heuristics</text>
-        <text x="414" y="162" fill="#94A3B8" fontSize="8">Indemnity, Liability, Non-Compete</text>
-        <text x="414" y="174" fill="#64748B" fontSize="7.5">LLM Grounding Verifier</text>
+        <rect x="409" y="80" width="197" height="44" rx="4" fill="var(--diagram-bg)" stroke="var(--diagram-border)" strokeWidth="1" />
+        <text x="419" y="97" fill="var(--diagram-text)" fontWeight="600" fontSize="9">PostgreSQL (pgvector)</text>
+        <text x="419" y="112" fill="var(--diagram-muted)" fontSize="8.5">Sub-Second Clause Retrieval</text>
+
+        <rect x="409" y="134" width="197" height="52" rx="4" fill="var(--diagram-bg)" stroke="var(--diagram-border)" strokeWidth="1" />
+        <text x="419" y="150" fill="var(--diagram-text)" fontWeight="600" fontSize="9">Async Workers + Pydantic</text>
+        <text x="419" y="164" fill="var(--diagram-muted)" fontSize="8">Financial Cross-Checks</text>
+        <text x="419" y="177" fill="var(--diagram-muted)" fontSize="8">Schema-Enforced Scoring</text>
       </g>
 
-      <path d="M 610 120 L 660 120" stroke="#10B981" strokeWidth="1.5" markerEnd="url(#arrow-maha)" />
+      <path d="M 620 123 L 656 123" stroke="var(--diagram-accent)" strokeWidth="1.2" markerEnd="url(#maha-arrow)" />
 
-      {/* Output Audit Report */}
+      {/* Stage 3: Output */}
       <g>
-        <rect x="660" y="70" width="180" height="110" rx="8" fill="#151822" stroke="#10B981" strokeWidth="1" />
-        <text x="674" y="94" fill="#10B981" fontWeight="600" fontSize="10.5">CITED AUDIT REPORT</text>
-        <text x="674" y="116" fill="#F8FAFC" fontSize="9">Interactive Visual Overlay</text>
-        <text x="674" y="132" fill="#94A3B8" fontSize="8.5">Clickable Bounding Boxes</text>
-        <text x="674" y="148" fill="#64748B" fontSize="8">Sub-second Clause Retrieval</text>
+        <rect x="660" y="68" width="180" height="110" rx="6" fill="var(--diagram-node)" stroke="var(--diagram-border)" strokeWidth="1" />
+        <text x="674" y="92" fill="var(--diagram-text)" fontWeight="600" fontSize="10">3. AUDIT SCORECARD</text>
+        <text x="674" y="114" fill="var(--diagram-muted)" fontSize="9">Split-Screen PDF Viewer</text>
+        <text x="674" y="130" fill="var(--diagram-muted)" fontSize="8.5">Bounding-Box Citations</text>
+        <text x="674" y="146" fill="var(--diagram-muted)" fontSize="8.5">Verified Source Clauses</text>
       </g>
     </svg>
   );
@@ -272,67 +259,66 @@ export function MahaGuardDiagram() {
 export function DreamCompanionDiagram() {
   return (
     <svg
-      viewBox="0 0 860 270"
-      className="w-full h-auto text-slate-800 dark:text-slate-100 font-mono text-[11px]"
+      viewBox="0 0 860 255"
+      className="w-full h-auto font-mono text-[11px]"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="DreamCompanion live sports analytics architecture diagram"
     >
       <defs>
-        <marker id="arrow-dc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8" />
-        </marker>
-        <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B" />
+        <marker id="dc-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent)" />
         </marker>
       </defs>
 
-      {/* Box 1: Live Match Telemetry */}
+      <rect x="0" y="0" width="860" height="255" rx="8" fill="var(--diagram-bg)" />
+
+      {/* Telemetry */}
       <g>
-        <rect x="20" y="75" width="130" height="95" rx="8" fill="#181822" stroke="rgba(255,255,255,0.12)" />
-        <text x="32" y="98" fill="#F8FAFC" fontWeight="600" fontSize="10">LIVE TELEMETRY</text>
-        <text x="32" y="118" fill="#38BDF8" fontSize="9">Ball-by-Ball Feed</text>
-        <text x="32" y="132" fill="#94A3B8" fontSize="8.5">Player Statistics</text>
-        <text x="32" y="146" fill="#64748B" fontSize="8">Pitch & Weather State</text>
+        <rect x="20" y="75" width="130" height="96" rx="6" fill="var(--diagram-node)" stroke="var(--diagram-border)" strokeWidth="1" />
+        <text x="32" y="98" fill="var(--diagram-text)" fontWeight="600" fontSize="10">LIVE TELEMETRY</text>
+        <text x="32" y="118" fill="var(--diagram-muted)" fontSize="9">Match Events Feed</text>
+        <text x="32" y="134" fill="var(--diagram-muted)" fontSize="9">Ball-by-Ball Stats</text>
       </g>
 
-      <path d="M 150 120 L 195 120" stroke="#38BDF8" strokeWidth="1.5" markerEnd="url(#arrow-dc)" />
+      <path d="M 150 123 L 191 123" stroke="var(--diagram-accent)" strokeWidth="1.2" markerEnd="url(#dc-arrow)" />
 
-      {/* Box 2: Stream Ingestion & Modeling */}
+      {/* Ingestion & Engine */}
       <g>
-        <rect x="195" y="45" width="220" height="160" rx="8" fill="#14141E" stroke="rgba(255,255,255,0.15)" />
-        <text x="210" y="68" fill="#F8FAFC" fontWeight="600" fontSize="10.5">INGESTION & QUANT ENGINE</text>
-        
-        <rect x="210" y="82" width="190" height="42" rx="4" fill="#1A1A26" stroke="#38BDF8" strokeWidth="0.8" />
-        <text x="220" y="98" fill="#38BDF8" fontWeight="600" fontSize="9">Poisson/Markov Win-Prob</text>
-        <text x="220" y="112" fill="#94A3B8" fontSize="8">Dynamic Probability Curves</text>
+        <rect x="195" y="44" width="220" height="158" rx="6" fill="var(--diagram-node)" stroke="var(--diagram-border)" strokeWidth="1" />
+        <text x="210" y="66" fill="var(--diagram-text)" fontWeight="600" fontSize="10">INGESTION &amp; MODELING</text>
 
-        <rect x="210" y="132" width="190" height="52" rx="4" fill="#1A1A26" stroke="#F59E0B" strokeWidth="0.8" />
-        <text x="220" y="148" fill="#F59E0B" fontWeight="600" fontSize="9">Claude AI Reasoning Agent</text>
-        <text x="220" y="162" fill="#94A3B8" fontSize="8">Pitch decay & variance analytics</text>
-        <text x="220" y="174" fill="#64748B" fontSize="7.5">Low-latency API prompt engine</text>
+        <rect x="210" y="80" width="190" height="44" rx="4" fill="var(--diagram-bg)" stroke="var(--diagram-border)" strokeWidth="1" />
+        <text x="220" y="97" fill="var(--diagram-text)" fontWeight="600" fontSize="9">Win-Probability Engine</text>
+        <text x="220" y="111" fill="var(--diagram-muted)" fontSize="8.5">Dynamic Probability Curves</text>
+
+        <rect x="210" y="134" width="190" height="52" rx="4" fill="var(--diagram-bg)" stroke="var(--diagram-border)" strokeWidth="1" />
+        <text x="220" y="150" fill="var(--diagram-text)" fontWeight="600" fontSize="9">Claude Agent (Lambda)</text>
+        <text x="220" y="164" fill="var(--diagram-muted)" fontSize="8.5">Live Match Q&amp;A</text>
+        <text x="220" y="177" fill="var(--diagram-muted)" fontSize="8">Context-Aware Commentary</text>
       </g>
 
-      <path d="M 415 120 L 460 120" stroke="#38BDF8" strokeWidth="1.5" markerEnd="url(#arrow-dc)" />
+      <path d="M 415 123 L 456 123" stroke="var(--diagram-accent)" strokeWidth="1.2" markerEnd="url(#dc-arrow)" />
 
-      {/* Box 3: Low-Latency WebSocket Fanout */}
+      {/* WebSocket Stream */}
       <g>
-        <rect x="460" y="60" width="170" height="130" rx="8" fill="#12121A" stroke="#38BDF8" strokeWidth="1.2" strokeOpacity="0.4" />
-        <text x="474" y="84" fill="#38BDF8" fontWeight="600" fontSize="10">WEBSOCKET FANOUT</text>
-        <text x="474" y="106" fill="#F8FAFC" fontSize="9">Delta-frame broadcast</text>
-        <text x="474" y="122" fill="#94A3B8" fontSize="8.5">&lt;80ms Global Delivery</text>
-        <text x="474" y="138" fill="#64748B" fontSize="8">Binary payload compression</text>
-        <text x="474" y="154" fill="#10B981" fontSize="8">Zero-lag traffic handling</text>
+        <rect x="460" y="60" width="170" height="126" rx="6" fill="var(--diagram-node)" stroke="var(--diagram-border)" strokeWidth="1.2" />
+        <text x="474" y="84" fill="var(--diagram-text)" fontWeight="600" fontSize="10">WEBSOCKET STREAM</text>
+        <text x="474" y="106" fill="var(--diagram-muted)" fontSize="9">FastAPI WebSocket</text>
+        <text x="474" y="122" fill="var(--diagram-muted)" fontSize="9">Compact Delta Payloads</text>
+        <text x="474" y="138" fill="var(--diagram-muted)" fontSize="8.5">Traffic-Spike Resilience</text>
       </g>
 
-      <path d="M 630 120 L 675 120" stroke="#10B981" strokeWidth="1.5" markerEnd="url(#arrow-dc)" />
+      <path d="M 630 123 L 671 123" stroke="var(--diagram-accent)" strokeWidth="1.2" markerEnd="url(#dc-arrow)" />
 
-      {/* Box 4: AWS Amplify Client */}
+      {/* Amplify Client */}
       <g>
-        <rect x="675" y="70" width="165" height="110" rx="8" fill="#151822" stroke="#10B981" strokeWidth="1" />
-        <text x="689" y="94" fill="#10B981" fontWeight="600" fontSize="10">AWS AMPLIFY CLIENT</text>
-        <text x="689" y="116" fill="#F8FAFC" fontSize="9">Real-time dynamic odds</text>
-        <text x="689" y="132" fill="#94A3B8" fontSize="8.5">60 FPS interactive graphs</text>
-        <text x="689" y="148" fill="#64748B" fontSize="8">Live tactical chat & insights</text>
+        <rect x="675" y="70" width="165" height="106" rx="6" fill="var(--diagram-node)" stroke="var(--diagram-border)" strokeWidth="1" />
+        <text x="689" y="94" fill="var(--diagram-text)" fontWeight="600" fontSize="10">REACT 18 CLIENT</text>
+        <text x="689" y="114" fill="var(--diagram-muted)" fontSize="9">AWS Amplify Hosting</text>
+        <text x="689" y="130" fill="var(--diagram-muted)" fontSize="8.5">Interactive Scrubbing</text>
+        <text x="689" y="146" fill="var(--diagram-muted)" fontSize="8.5">Live Odds Charts</text>
       </g>
     </svg>
   );

@@ -3,75 +3,59 @@
 @tailwind utilities;
 
 :root {
-  --canvas-bg: #F8FAFC;
-  --canvas-text: #0F172A;
-  --card-bg: #FFFFFF;
-  --card-border: rgba(0, 0, 0, 0.08);
-  --card-border-hover: rgba(0, 0, 0, 0.16);
-  --muted-text: #64748B;
-  --subtle-bg: #F1F5F9;
+  --bg: #FAFAFA;
+  --fg: #111111;
+  --muted: #525252;
+  --subtle: #737373;
+  --border: #E5E5E5;
+  --surface: #F4F4F5;
+  --diagram-bg: #FAFAFA;
+  --diagram-node: #FFFFFF;
+  --diagram-header: #F4F4F5;
+  --diagram-border: #D4D4D8;
+  --diagram-text: #111111;
+  --diagram-muted: #525252;
+  --diagram-accent: #111111;
 }
 
 .dark {
-  --canvas-bg: #0A0A0C;
-  --canvas-text: #F1F5F9;
-  --card-bg: #121216;
-  --card-border: rgba(255, 255, 255, 0.08);
-  --card-border-hover: rgba(255, 255, 255, 0.18);
-  --muted-text: #94A3B8;
-  --subtle-bg: #18181F;
+  --bg: #0C0C0C;
+  --fg: #EDEDED;
+  --muted: #A1A1AA;
+  --subtle: #888888;
+  --border: #222222;
+  --surface: #141414;
+  --diagram-bg: #0C0C0C;
+  --diagram-node: #141414;
+  --diagram-header: #1A1A1A;
+  --diagram-border: #2E2E2E;
+  --diagram-text: #EDEDED;
+  --diagram-muted: #9CA3AF;
+  --diagram-accent: #EDEDED;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 body {
-  background-color: var(--canvas-bg);
-  color: var(--canvas-text);
-  font-family: var(--font-sans), system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-}
-
-/* Custom hairline borders & subtle grids */
-.hairline-border {
-  border: 1px solid var(--card-border);
-}
-
-.hairline-border:hover {
-  border-color: var(--card-border-hover);
-}
-
-/* Engineering grid background */
-.bg-grid-pattern {
-  background-size: 32px 32px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-}
-
-.light .bg-grid-pattern {
-  background-image: 
-    linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
-}
-
-/* Custom scrollbars */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.2);
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.4);
 }
