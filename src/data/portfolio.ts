@@ -127,9 +127,9 @@ export const portfolioData: PortfolioData = {
       icon: "trophy",
     },
     {
-      value: "99.9%ile",
-      label: "JEE MAIN MATHEMATICS",
-      subtext: "Maharashtra HSC Math Topper (Thane)",
+      value: "AIR 15K",
+      label: "JEE MAIN RANK",
+      subtext: "All India Rank (Overall) · IIIT Pune CSE",
       icon: "trendingUp",
     },
   ],
@@ -471,7 +471,6 @@ export const portfolioData: PortfolioData = {
     ],
     academicMilestones: [
       "Honors in Applied AI",
-      "Class XII HSC: 88.67%",
       "Class X CISCE: 92.8%",
     ],
   },
@@ -497,8 +496,8 @@ export const portfolioData: PortfolioData = {
       highlight: true,
     },
     {
-      title: "Academic Mathematics Honors",
-      detail: "Scored 99.9 percentile in JEE Main Mathematics · Maharashtra HSC Mathematics Topper (Thane).",
+      title: "JEE Main — AIR 15K",
+      detail: "Secured All India Rank 15K overall in JEE Main.",
       highlight: false,
     },
   ],
