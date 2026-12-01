@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { portfolioData, TechnicalArticle } from "../data/portfolio";
-import { BookOpen, ExternalLink, X, ArrowRight } from "lucide-react";
+import { BookOpen, X, ArrowRight } from "lucide-react";
 
 export function WritingSection() {
   const { technicalArticles } = portfolioData;
