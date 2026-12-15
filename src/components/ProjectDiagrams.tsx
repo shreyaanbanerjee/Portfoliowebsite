@@ -56,8 +56,8 @@ export function AegisDiagram() {
         <text x="204" y="51" fill="var(--diagram-text)" fontWeight="600" fontSize="10.5">AEGIS GATEWAY (Java 21 / WebFlux)</text>
 
         <rect x="206" y="74" width="240" height="64" rx="5" fill="var(--diagram-bg)" stroke="var(--diagram-border)" strokeWidth="1" />
-        <text x="218" y="93" fill="var(--diagram-text)" fontWeight="600" fontSize="10">Rate Limiter &amp; PII Masker</text>
-        <text x="218" y="109" fill="var(--diagram-muted)" fontSize="9">Redis Token Bucket</text>
+        <text x="218" y="93" fill="var(--diagram-text)" fontWeight="600" fontSize="10">API Key Check &amp; PII Masker</text>
+        <text x="218" y="109" fill="var(--diagram-muted)" fontSize="9">Regex and Name List</text>
         <text x="218" y="124" fill="var(--diagram-muted)" fontSize="9">Reversible Surrogate Tokens</text>
 
         <rect x="206" y="152" width="240" height="64" rx="5" fill="var(--diagram-bg)" stroke="var(--diagram-border)" strokeWidth="1" />
@@ -71,7 +71,7 @@ export function AegisDiagram() {
         <rect x="505" y="16" width="165" height="68" rx="6" fill="var(--diagram-node)" stroke="var(--diagram-border)" strokeWidth="1" />
         <text x="517" y="36" fill="var(--diagram-text)" fontWeight="600" fontSize="10">TOKEN VAULT</text>
         <text x="517" y="54" fill="var(--diagram-muted)" fontSize="9">Redis (60s TTL)</text>
-        <text x="517" y="70" fill="var(--diagram-muted)" fontSize="9">Rate-Limit Counters</text>
+        <text x="517" y="70" fill="var(--diagram-muted)" fontSize="9">Deleted After Use</text>
 
         <rect x="505" y="192" width="165" height="62" rx="6" fill="var(--diagram-node)" stroke="var(--diagram-border)" strokeWidth="1" />
         <text x="517" y="212" fill="var(--diagram-text)" fontWeight="600" fontSize="10">KAFKA + POSTGRES</text>
@@ -134,46 +134,46 @@ export function ArthSetuDiagram() {
       {/* Guardrails and policy rules */}
       <g>
         <rect x="195" y="65" width="145" height="116" rx="6" fill="var(--diagram-node)" stroke="var(--diagram-border)" strokeWidth="1" />
-        <text x="207" y="85" fill="var(--diagram-text)" fontWeight="600" fontSize="10">POLICY GATE</text>
+        <text x="207" y="85" fill="var(--diagram-text)" fontWeight="600" fontSize="10">INPUT CHECKS</text>
         <rect x="207" y="98" width="121" height="36" rx="4" fill="var(--diagram-bg)" stroke="var(--diagram-border)" strokeWidth="1" />
-        <text x="215" y="113" fill="var(--diagram-text)" fontWeight="600" fontSize="9">5 Policy Rules</text>
+        <text x="215" y="113" fill="var(--diagram-text)" fontWeight="600" fontSize="9">PII and Injection</text>
         <text x="215" y="126" fill="var(--diagram-muted)" fontSize="8">Outside the LLM</text>
         <text x="207" y="152" fill="var(--diagram-muted)" fontSize="8.5">6 PII + 8 Injection</text>
-        <text x="207" y="166" fill="var(--diagram-muted)" fontSize="8.5">Checks</text>
+        <text x="207" y="166" fill="var(--diagram-muted)" fontSize="8.5">Patterns</text>
       </g>
 
       <path d="M 340 123 L 376 123" stroke="var(--diagram-accent)" strokeWidth="1.2" markerEnd="url(#arth-arrow)" />
 
-      {/* FastAPI backend */}
+      {/* Starlette backend */}
       <g>
         <rect x="380" y="34" width="225" height="184" rx="8" fill="var(--diagram-node)" stroke="var(--diagram-border)" strokeWidth="1.2" />
         <rect x="380" y="34" width="225" height="24" rx="8" fill="var(--diagram-header)" />
-        <text x="394" y="50" fill="var(--diagram-text)" fontWeight="600" fontSize="10">FASTAPI ON EC2</text>
+        <text x="394" y="50" fill="var(--diagram-text)" fontWeight="600" fontSize="10">STARLETTE ON EC2</text>
 
         <rect x="394" y="68" width="197" height="38" rx="4" fill="var(--diagram-bg)" stroke="var(--diagram-border)" strokeWidth="1" />
         <text x="404" y="84" fill="var(--diagram-text)" fontWeight="600" fontSize="9">5 Python Agents</text>
         <text x="404" y="97" fill="var(--diagram-muted)" fontSize="8.5">16 Financial &amp; Fraud Intents</text>
 
         <rect x="394" y="114" width="197" height="38" rx="4" fill="var(--diagram-bg)" stroke="var(--diagram-border)" strokeWidth="1" />
-        <text x="404" y="130" fill="var(--diagram-text)" fontWeight="600" fontSize="9">Session Memory</text>
-        <text x="404" y="143" fill="var(--diagram-muted)" fontSize="8.5">Redis with SQLite Fallback</text>
+        <text x="404" y="130" fill="var(--diagram-text)" fontWeight="600" fontSize="9">Payment Rule</text>
+        <text x="404" y="143" fill="var(--diagram-muted)" fontSize="8.5">Blocks If Scam Suspected</text>
 
         <rect x="394" y="160" width="197" height="44" rx="4" fill="var(--diagram-bg)" stroke="var(--diagram-border)" strokeWidth="1" />
-        <text x="404" y="176" fill="var(--diagram-text)" fontWeight="600" fontSize="9">Response Checks</text>
-        <text x="404" y="190" fill="var(--diagram-muted)" fontSize="8.5">Rule-Based Answer Validation</text>
+        <text x="404" y="176" fill="var(--diagram-text)" fontWeight="600" fontSize="9">Output Checks</text>
+        <text x="404" y="190" fill="var(--diagram-muted)" fontSize="8.5">Claims, PII, Disclaimers</text>
       </g>
 
-      {/* OpenSearch & DynamoDB */}
+      {/* Storage and scam pipeline */}
       <g>
         <rect x="650" y="45" width="190" height="68" rx="6" fill="var(--diagram-node)" stroke="var(--diagram-border)" strokeWidth="1" />
-        <text x="662" y="65" fill="var(--diagram-text)" fontWeight="600" fontSize="10">OPENSEARCH</text>
-        <text x="662" y="83" fill="var(--diagram-muted)" fontSize="9">Welfare Scheme Search</text>
-        <text x="662" y="98" fill="var(--diagram-muted)" fontSize="8.5">Local Matcher Fallback</text>
+        <text x="662" y="65" fill="var(--diagram-text)" fontWeight="600" fontSize="10">SQLITE</text>
+        <text x="662" y="83" fill="var(--diagram-muted)" fontSize="9">Profiles and History</text>
+        <text x="662" y="98" fill="var(--diagram-muted)" fontSize="8.5">Policy Decision Log</text>
 
         <rect x="650" y="130" width="190" height="72" rx="6" fill="var(--diagram-node)" stroke="var(--diagram-border)" strokeWidth="1" />
         <text x="662" y="150" fill="var(--diagram-text)" fontWeight="600" fontSize="10">SQS + LAMBDA + DYNAMODB</text>
         <text x="662" y="168" fill="var(--diagram-muted)" fontSize="9">Scam Report Pipeline</text>
-        <text x="662" y="183" fill="var(--diagram-muted)" fontSize="8.5">Shared Scam Patterns</text>
+        <text x="662" y="183" fill="var(--diagram-muted)" fontSize="8.5">Written, Not Deployed</text>
       </g>
 
       <path d="M 591 87 L 646 79" stroke="var(--diagram-accent)" strokeWidth="1.1" markerEnd="url(#arth-arrow)" />
@@ -238,7 +238,7 @@ export function MahaGuardDiagram() {
 
         <rect x="409" y="134" width="197" height="52" rx="4" fill="var(--diagram-bg)" stroke="var(--diagram-border)" strokeWidth="1" />
         <text x="419" y="150" fill="var(--diagram-text)" fontWeight="600" fontSize="9">Async Workers + Pydantic</text>
-        <text x="419" y="164" fill="var(--diagram-muted)" fontSize="8">Financial Cross-Checks</text>
+        <text x="419" y="164" fill="var(--diagram-muted)" fontSize="8">Legal-Term Definitions</text>
         <text x="419" y="177" fill="var(--diagram-muted)" fontSize="8">Schema-Enforced Scoring</text>
       </g>
 

@@ -150,7 +150,7 @@ export const portfolioData: PortfolioData = {
             step: 1,
             title: "WebFlux Request Filter",
             detail:
-              "Intercepts incoming prompt payloads and enforces a per-key token-bucket rate limit in Redis.",
+              "Intercepts incoming prompt payloads and checks the department's API key.",
           },
           {
             step: 2,
@@ -178,49 +178,45 @@ export const portfolioData: PortfolioData = {
       id: "arthsetu",
       title: "ArthSetu",
       subtitle: "Financial-Safety Assistant in 9 Languages",
-      description:
-        "A FastAPI and Next.js assistant that routes messages through 5 agents covering 16 intents in 9 languages. Payments, loans and KYC sharing are gated by 5 deterministic policy rules outside the LLM, after 6 PII patterns and 8 prompt-injection checks. An AWS pipeline (SQS, Lambda, DynamoDB) processes scam reports. Built with a teammate.",
+      description: "An assistant that checks messages for scams, explains loan documents and matches people to welfare schemes, in 9 languages. 5 agents cover 16 intents. The safety checks sit outside the LLM: 6 PII patterns, 8 prompt-injection checks, and a fixed rule that blocks simulated payments when a message looks like a scam. 233 automated tests. Built with a teammate.",
       stack: [
         "Python",
+        "Starlette",
         "Next.js 16",
-        "FastAPI",
+        "SQLite",
+        "AWS EC2",
         "AWS SAM",
-        "Lambda",
-        "SQS",
-        "DynamoDB",
-        "OpenSearch",
       ],
       links: {
         github: "https://github.com/shreyaanbanerjee/ArthSetu",
         demo: "http://13.206.235.248/",
       },
       architecture: {
-        summary:
-          "FastAPI backend on EC2 that combines input guardrails, 5 Python agents, deterministic policy rules and OpenSearch scheme search, with a separate SQS and Lambda pipeline for scam reports.",
+        summary: "A Starlette API and Next.js app on one EC2 server, with rule-based checks before and after the LLM agents. A separate SQS and Lambda pipeline for scam reports is written but not deployed.",
         steps: [
           {
             step: 1,
-            title: "Input Guardrails",
+            title: "Intent Routing",
             detail:
-              "Runs 6 PII patterns and 8 prompt-injection checks before any agent sees the message.",
+              "Updates the user's profile, detects the language, and picks one of 16 intents to decide which agents run.",
           },
           {
             step: 2,
-            title: "5-Agent Orchestrator",
+            title: "Input Guardrails",
             detail:
-              "Detects language and intent (16 in total), then hands the message to the right agent: scam detection, document reading, scheme matching or financial score.",
+              "Masks 6 kinds of PII and blocks 8 prompt-injection patterns before the specialist agents run.",
           },
           {
             step: 3,
-            title: "Deterministic Policy Rules",
+            title: "Agents and Payment Rule",
             detail:
-              "Five rules written in Python decide whether payments, loans and KYC sharing go ahead. The model cannot override them, and every decision is logged.",
+              "The fraud agent scores every message. A fixed Python rule then blocks simulated payments if the message looks like a scam, and every decision is logged.",
           },
           {
             step: 4,
-            title: "Scheme Search and Scam Network",
+            title: "Output Guardrails",
             detail:
-              "Finds welfare schemes in OpenSearch, with a local matcher as fallback. Scam reports go through SQS and Lambda into DynamoDB, so a pattern one user reports can warn others.",
+              "Removes guaranteed-return claims, masks PII again and adds a disclaimer when the reply mentions financial products.",
           },
         ],
         svgType: "arthsetu",
@@ -231,7 +227,7 @@ export const portfolioData: PortfolioData = {
       title: "MahaGuard AI",
       subtitle: "Legal Risk Audit Engine",
       description:
-        "An audit pipeline for Maharashtra real-estate (MahaRERA) filings. PyMuPDF extracts text with page and bounding-box positions, so every finding links to the exact highlighted source, and the output schema rejects any finding without a citation. A plain Python check compares escrow withdrawals with certified construction progress before the LLM runs.",
+        "An audit pipeline for Maharashtra real-estate (MahaRERA) filings. PyMuPDF extracts text with page and bounding-box positions, so every finding links to the exact highlighted source, and the output schema rejects any finding without a citation. It also adds definitions of Marathi and land-law terms to the prompt.",
       stack: ["FastAPI", "Python", "PyMuPDF", "PostgreSQL (pgvector)", "RAG", "Next.js"],
       links: {
         github: "https://github.com/shreyaanbanerjee/MahaGuard",
@@ -239,7 +235,7 @@ export const portfolioData: PortfolioData = {
       },
       architecture: {
         summary:
-          "Three-stage document pipeline combining PyMuPDF text and bounding-box extraction, pgvector semantic search, and deterministic financial cross-checks.",
+          "Three-stage document pipeline combining PyMuPDF text and bounding-box extraction, pgvector semantic search, and LLM findings that must cite their source.",
         steps: [
           {
             step: 1,
@@ -255,9 +251,9 @@ export const portfolioData: PortfolioData = {
           },
           {
             step: 3,
-            title: "FastAPI Worker and Cross-Checks",
+            title: "Schema-Checked Audit",
             detail:
-              "Runs deterministic financial checks and schema-enforced risk scoring via Pydantic.",
+              "Retrieves passages for each risk category, then asks the LLM for findings that must match a Pydantic schema and include a citation.",
           },
           {
             step: 4,
@@ -331,7 +327,7 @@ export const portfolioData: PortfolioData = {
     },
     {
       category: "Data & Cloud",
-      items: "AWS (Lambda, SAM, DynamoDB, SQS, S3, VPC), Docker, Terraform, CloudFormation, Apache Kafka, PostgreSQL (pgvector), Redis, MongoDB, InfluxDB, OpenSearch, Linux, CI/CD",
+      items: "AWS (Lambda, SAM, DynamoDB, SQS, S3, VPC), Docker, Terraform, CloudFormation, Apache Kafka, PostgreSQL (pgvector), Redis, MongoDB, InfluxDB, Linux, CI/CD",
     },
     {
       category: "Applied AI",
