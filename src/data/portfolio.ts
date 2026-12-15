@@ -178,7 +178,7 @@ export const portfolioData: PortfolioData = {
       id: "arthsetu",
       title: "ArthSetu",
       subtitle: "Financial-Safety Assistant in 9 Languages",
-      description: "An assistant that checks messages for scams, explains loan documents and matches people to welfare schemes, in 9 languages. 5 agents cover 16 intents. The safety checks sit outside the LLM: 6 PII patterns, 8 prompt-injection checks, and a fixed rule that blocks simulated payments when a message looks like a scam. 233 automated tests. Built with a teammate.",
+      description: "An assistant that checks messages for scams, works out what a loan really costs per year and matches people to welfare schemes, in 9 languages. 5 agents cover 16 intents. The safety checks sit outside the LLM: masking for 7 kinds of PII, 8 prompt-injection checks, and a fixed rule that blocks simulated payments when a message looks like a scam. 280+ automated tests. Built with a teammate.",
       stack: [
         "Python",
         "Starlette",
@@ -196,15 +196,15 @@ export const portfolioData: PortfolioData = {
         steps: [
           {
             step: 1,
-            title: "Intent Routing",
+            title: "Input Guardrails",
             detail:
-              "Updates the user's profile, detects the language, and picks one of 16 intents to decide which agents run.",
+              "Masks 7 kinds of PII and blocks 8 prompt-injection patterns before any agent or LLM sees the message.",
           },
           {
             step: 2,
-            title: "Input Guardrails",
+            title: "Intent Routing",
             detail:
-              "Masks 6 kinds of PII and blocks 8 prompt-injection patterns before the specialist agents run.",
+              "Updates the user's profile, detects the language, and picks one of 16 intents to decide which agents run.",
           },
           {
             step: 3,
@@ -331,7 +331,7 @@ export const portfolioData: PortfolioData = {
     },
     {
       category: "Applied AI",
-      items: "LLMs, RAG, Multi-Agent Systems, Guardrails (NeMo), LLM Evaluation, Data Structures & Algorithms",
+      items: "LLMs, RAG, Multi-Agent Systems, Guardrails, LLM Evaluation, Data Structures & Algorithms",
     },
   ],
   background: {

@@ -138,7 +138,7 @@ export function ArthSetuDiagram() {
         <rect x="207" y="98" width="121" height="36" rx="4" fill="var(--diagram-bg)" stroke="var(--diagram-border)" strokeWidth="1" />
         <text x="215" y="113" fill="var(--diagram-text)" fontWeight="600" fontSize="9">PII and Injection</text>
         <text x="215" y="126" fill="var(--diagram-muted)" fontSize="8">Outside the LLM</text>
-        <text x="207" y="152" fill="var(--diagram-muted)" fontSize="8.5">6 PII + 8 Injection</text>
+        <text x="207" y="152" fill="var(--diagram-muted)" fontSize="8.5">7 PII + 8 Injection</text>
         <text x="207" y="166" fill="var(--diagram-muted)" fontSize="8.5">Patterns</text>
       </g>
 
