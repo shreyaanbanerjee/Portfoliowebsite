@@ -126,7 +126,7 @@ export function ArthSetuDiagram() {
         <rect x="20" y="80" width="130" height="22" rx="6" fill="var(--diagram-header)" />
         <text x="32" y="95" fill="var(--diagram-text)" fontWeight="600" fontSize="10">NEXT.JS 16 UI</text>
         <text x="32" y="120" fill="var(--diagram-muted)" fontSize="9.5">9 Languages</text>
-        <text x="32" y="136" fill="var(--diagram-muted)" fontSize="9">Voice &amp; Doc Input</text>
+        <text x="32" y="136" fill="var(--diagram-muted)" fontSize="9">Text and Voice Input</text>
       </g>
 
       <path d="M 150 123 L 191 123" stroke="var(--diagram-accent)" strokeWidth="1.2" markerEnd="url(#arth-arrow)" />
